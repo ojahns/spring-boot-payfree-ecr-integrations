@@ -1,0 +1,13 @@
+[versions]
+payfreePlugin = "v2.0.4"
+payfreeSpringPlugin = "v3.0.2"
+#jackson = "2.18.3"
+
+[plugins]
+payfree-kotlinJvm = { id = "io.payfree.conventions.kotlin-jvm", version.ref = "payfreePlugin" }
+payfree-library = { id = "io.payfree.conventions.payfree-library", version.ref = "payfreePlugin" }
+payfree-springWebFlux = { id = "io.payfree.conventions.spring-webflux", version.ref = "payfreeSpringPlugin" }
+
+#[libraries]
+#jackson-annotations = { module = "com.fasterxml.jackson.core:jackson-annotations", version.ref = "jackson" }
+#jackson-databind = { module = "com.fasterxml.jackson.core:jackson-databind", version.ref = "jackson" }

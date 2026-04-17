@@ -1,0 +1,11 @@
+name: publish common library
+on:
+  workflow_dispatch:
+  release:
+    types: published # The prereleased type will not trigger for pre-releases published from draft releases, but the published type will trigger. If you want a workflow to run when stable and pre-releases publish, subscribe to published instead of released and prereleased. https://docs.github.com/en/actions/using-workflows/events-that-trigger-workflows#release
+
+jobs:
+  release:
+    uses: payfree-io/gh-tools/.github/workflows/gradle-maven-publish.yml@v3
+    secrets:
+      deployment-token: ${{ secrets.TRIGGER_PAYFREE_DEPLOYMENTS }}

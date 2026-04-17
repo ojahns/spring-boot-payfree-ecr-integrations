@@ -1,0 +1,16 @@
+# creates a pull request if a new version Gradle wrapper release is available (checks on mondays at midnight)
+name: Update Gradle Wrapper
+
+on:
+  workflow_dispatch:
+  schedule:
+    # https://crontab.guru/#0_0_*_*_1
+    - cron: "0 0 * * 1"
+
+jobs:
+  update-gradle-wrapper:
+    uses: payfree-io/gh-tools/.github/workflows/gradle-update-wrapper.yml@v3
+    permissions:
+      contents: write
+      id-token: write
+      pull-requests: write

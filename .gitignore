@@ -1,0 +1,16 @@
+.gradle/
+build/
+.kotlin/
+
+### IntelliJ IDEA ###
+.idea/
+
+### VS Code ###
+.vscode/
+
+### Mac OS ###
+.DS_Store/
+
+# github-actions
+# gcloud auth action credential file
+gha-creds*.json

@@ -1,0 +1,11 @@
+name: compile and unit test on pull request
+
+on:
+  pull_request:
+    branches: [ main, 'releases/**' ]
+  workflow_dispatch:
+
+jobs:
+  build-and-test:
+    uses: payfree-io/gh-tools/.github/workflows/gradle-build-and-test.yml@v3
+

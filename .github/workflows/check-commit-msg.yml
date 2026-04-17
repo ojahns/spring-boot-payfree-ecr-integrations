@@ -1,0 +1,11 @@
+name: check commit message format
+on:
+  workflow_dispatch:
+  pull_request:
+    branches: [ main, 'releases/**' ]
+
+jobs:
+  check-commit-message:
+    uses: payfree-io/gh-tools/.github/workflows/check-commit-message.yml@v3
+    secrets:
+      token: ${{ secrets.GITHUB_TOKEN }}
