@@ -5,7 +5,7 @@ import mu.KLogger
 import reactor.core.publisher.Mono
 import kotlin.time.measureTimedValue
 
-fun <T : Any> Mono<T>.logRequest(log: KLogger, action: String, path: String) = this
+fun <T : Any> Mono<T>.logRequest(log: KLogger, action: String, path: String): Mono<T> = this
     .doOnSubscribe { log.debug { "Started [$action] ($path)" } }
     .doOnSuccess { log.debug { "Finished [$action]".appendIf(log.isTraceEnabled, " with result: [${maskSensitiveData(it)}]") } }
     .doOnError { log.error("[$action] failed: $it") }
