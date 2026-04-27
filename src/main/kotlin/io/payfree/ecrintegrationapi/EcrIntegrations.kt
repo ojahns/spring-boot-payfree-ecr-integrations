@@ -10,6 +10,7 @@ interface EcrIntegrations {
     suspend fun createInvoice(
         retailerId: RetailerId,
         storeId: StoreId,
+        checkoutAreaId: CheckoutAreaId,
         scanResults: ScanResults,
     ): InvoicingResult
 

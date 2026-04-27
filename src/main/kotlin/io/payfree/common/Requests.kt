@@ -19,7 +19,7 @@ private fun String.appendIf(condition: Boolean, suffix: String): String = if (co
 
 private fun maskSensitiveData(input: Any?): String = maskPassword(input.toString())
 
-internal fun maskPassword(value: String): String {
+fun maskPassword(value: String): String {
     val regex = Regex("(password|secret)(\\s*)([:=])(\\s*)(\\S+)", RegexOption.IGNORE_CASE)
     return regex.replace(value) { matchResult ->
         val word = matchResult.groupValues[1]

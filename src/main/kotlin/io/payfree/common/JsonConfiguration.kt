@@ -16,5 +16,4 @@ import tools.jackson.module.kotlin.jacksonMapperBuilder
 fun payfreeObjectMapper(): ObjectMapper = jacksonMapperBuilder()
     .disable(MapperFeature.DEFAULT_VIEW_INCLUSION)
     .disable(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES)
-    .findAndAddModules()
     .build()
